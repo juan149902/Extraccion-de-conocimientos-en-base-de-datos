@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Predicción de Salarios</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Contenedor principal de dos columnas -->
+    <div class="main-wrapper">
+        
+        <!-- Panel izquierdo: Información del sistema -->
+        <div class="left-panel">
+            <div class="container">
+                <div class="header-section">
+                    <h1>Sistema de Predicción de Salarios</h1>
+                    <p class="subtitle">Juan Antonio Avalos Garcia | Grupo 9-C</p>
+                    <p class="description">
+                        Modelo avanzado de machine learning que utiliza algoritmos de regresión lineal
+                        para predecir salarios basados en métricas de experiencia profesional.
+                        El sistema analiza patrones históricos de datos para generar predicciones precisas.
+                    </p>
+                </div>
+                
+                <!-- Grid de estadísticas del modelo -->
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="stat-label">Precisión del Modelo</div>
+                        <div class="stat-value">94.4%</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">Puntos de Datos</div>
+                        <div class="stat-value">30</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">Algoritmo</div>
+                        <div class="stat-value" style="font-size: 1.2em;">Lineal</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">RMSE</div>
+                        <div class="stat-value" style="font-size: 1.2em;">7,343</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Panel derecho: Interfaz de predicción -->
+        <div class="right-panel">
+            <div class="container">
+                <!-- Sección del formulario de predicción -->
+                <div class="form-section">
+                    <form id="predictionForm">
+                        <div class="form-group">
+                            <label for="years">Años de Experiencia Profesional</label>
+                            <div class="input-wrapper">
+                                <input type="number" id="years" name="years" 
+                                       min="0" max="20" step="0.1" value="5" required>
+                            </div>
+                            
+                            <!-- Control deslizante para experiencia -->
+                            <div class="slider-container">
+                                <input type="range" id="yearsSlider" 
+                                       min="0" max="20" step="0.1" value="5">
+                            </div>
+                        </div>
+                        
+                        <!-- Botón de envío -->
+                        <button type="submit" class="btn">Calcular Predicción</button>
+                    </form>
+                    
+                    <!-- Indicador de carga -->
+                    <div class="loading" id="loading">
+                        <div class="spinner"></div>
+                        <p>Procesando datos...</p>
+                    </div>
+                    
+                    <!-- Sección de resultados -->
+                    <div class="result" id="result">
+                        <h2>Salario Anual Predicho</h2>
+                        <div class="salary-amount" id="salaryAmount">$0</div>
+                        <div class="result-details">
+                            Basado en <span id="yearsDisplay">0</span> años de experiencia
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Ejemplos de referencia -->
+                <div class="examples">
+                    <h3>Predicciones de Referencia</h3>
+                    <div class="example-item">
+                        <span>1 año de experiencia</span>
+                        <strong>$36,875</strong>
+                    </div>
+                    <div class="example-item">
+                        <span>3 años de experiencia</span>
+                        <strong>$55,239</strong>
+                    </div>
+                    <div class="example-item">
+                        <span>5 años de experiencia</span>
+                        <strong>$73,602</strong>
+                    </div>
+                    <div class="example-item">
+                        <span>8 años de experiencia</span>
+                        <strong>$101,148</strong>
+                    </div>
+                    <div class="example-item">
+                        <span>12 años de experiencia</span>
+                        <strong>$137,875</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Script JavaScript -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
